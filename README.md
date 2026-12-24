@@ -39,7 +39,7 @@ flowchart LR
 2. 서비스 3개가 같은 전처리로 계산합니다. **RUL**(1D-CNN + Bi-LSTM), **진동 이상 점수**(Autoencoder), **결함 분류**(Random Forest).
 3. 결과를 **TimescaleDB**에 저장하고, Health Index 기준을 넘으면 **알림**을 기록합니다.
 4. 알림마다 **에이전트**가 작업 지시서를 만듭니다.
-5. **FastAPI**가 데이터를 내어 주고, **Streamlit**이 화면으로 보여 줍니다.
+5. **FastAPI**가 데이터를 던져 주고, **Streamlit**이 화면으로 보여 줍니다.
 
 ## 구현 범위
 
