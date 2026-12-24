@@ -14,11 +14,13 @@ Kafka · TimescaleDB · FastAPI · Streamlit을 기반으로 만들었고, 공�
 
 [화면] <img width="1847" height="924" alt="dashboard" src="https://github.com/user-attachments/assets/8ff8dc36-0595-4590-a932-f1fa4f4532da" />
 
+
 ## 한눈에 보기
 
 - **무엇을 하나요?** 엔진 100대의 센서(C-MAPSS), 베어링 4개의 진동(IMS), 베어링 결함 유형(CWRU)을 스트림으로 재생하며 상태를 계산합니다.
 - **무엇을 보여 주나요?** 건전성 지수(Health Index, ( 0에 가까울 수록 고장 상태 / 100에 가까울 수록 정상 )), 잔여수명, 진동 스펙트럼, 베어링 결함 부위 추정, 주의·긴급 알림, AI가 정리한 작업 지시서를 보여 줍니다.
 - **AI 에이전트는?** 알림이 생기면 매뉴얼에서 해당 절차를 찾아(RAG) Gemini가 상황을 요약하고, 규칙으로 검증한 뒤 작업 지시서를 만듭니다. 시한·절차 문장은 매뉴얼 원문만 씁니다.
+
 
 ## 어떻게 동작하나요?
 
@@ -40,6 +42,17 @@ flowchart LR
 3. 결과를 **TimescaleDB**에 저장하고, Health Index 기준을 넘으면 **알림**을 기록합니다.
 4. 알림마다 **에이전트**가 작업 지시서를 만듭니다.
 5. **FastAPI**가 데이터를 던져 주고, **Streamlit**이 화면으로 보여 줍니다.
+
+
+## 기술 스택
+
+- **언어·환경**: Python, VS Code, Google Colab
+- **데이터·ML**: pandas, NumPy, SciPy, scikit-learn, XGBoost, PyTorch
+- **스트리밍·저장**: Apache Kafka(KRaft), TimescaleDB, Docker
+- **백엔드·화면**: FastAPI, aiokafka, asyncpg, Streamlit, Plotly
+- **AI 에이전트**: Gemini API (생성 `gemini-3.5-flash-lite`, 임베딩 `gemini-embedding-001`)
+
+
 
 ## 구현 범위
 
@@ -123,13 +136,6 @@ smart_Factory/
 
 노트북: `pdm_feature_extraction.ipynb`(특징 추출·CWRU 분류), `pdm_rul_model.ipynb`(RUL 학습), `pdm_ims_autoencoder.ipynb`(IMS 이상 감지).
 
-## 기술 스택
-
-- **언어·환경**: Python, VS Code, Google Colab
-- **데이터·ML**: pandas, NumPy, SciPy, scikit-learn, XGBoost, PyTorch
-- **스트리밍·저장**: Apache Kafka(KRaft), TimescaleDB, Docker
-- **백엔드·화면**: FastAPI, aiokafka, asyncpg, Streamlit, Plotly
-- **AI 에이전트**: Gemini API (생성 `gemini-3.5-flash-lite`, 임베딩 `gemini-embedding-001`)
 
 ## 한계와 향후 과제
 
