@@ -158,7 +158,7 @@ smart_Factory/
 | 리플레이 | C-MAPSS는 엔진 100대를 사이클 순서로 섞어, IMS는 1초 파형(20,480샘플)을 베어링 4개 메시지로, CWRU는 2048샘플 윈도우(50% 겹침)로 전송. 대시보드 버튼(API)으로만 시작 |
 | Kafka 토픽 | `factory.cycle.raw` · `factory.vibration.raw` · `factory.cwru.raw` · `factory.alerts` (초기 가상 경로는 `factory.sensor.raw`) |
 | 순서·크기 | 메시지 키는 설비 ID(엔진·베어링)라 같은 설비의 순서가 보장됨. IMS 약 150KB, CWRU 약 43KB로 기본 한도(1MB) 안 |
-| 컨슈머 그룹 | `rul` · `vib` · `cwru` · `agent`. 모두 DB 저장 성공 뒤 오프셋 커밋(at-least-once) |
+| 컨슈머 그룹 | `rul` · `vib` · `cwru` · `agent`. 모두 DB 저장 성공 뒤 오프셋 커밋 |
 | 안정성 | 같은 알림의 작업 지시서는 중복 생성 안 함, 형식 오류 메시지는 건너뛰고 로그만 남김, 서비스 하나가 시작에 실패해도 서버는 계속 실행(에러는 `/` 응답에 표시), 오래 데이터가 없는 설비의 버퍼 정리 |
 | 시간 기준 | IMS 원본은 2004년 시각이라 DB `time`은 수신 시각, 원래 경과 시간은 `elapsed_h`에 저장 |
 | 외부 의존 | Gemini 실패 시 템플릿, 임베딩 실패 시 키워드 검색으로 대체 |
